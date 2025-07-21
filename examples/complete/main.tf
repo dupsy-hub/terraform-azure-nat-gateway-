@@ -1,0 +1,26 @@
+provider "azurerm" {
+  features {}
+}
+
+resource "azurerm_resource_group" "example" {
+  name     = "rg-nat-gateway-example"
+  location = "East US"
+}
+
+module "nat_gateway" {
+  source = "../../"
+
+  name                = "my-zonal-nat-gateway"
+  resource_group_name = azurerm_resource_group.example.name
+  location            = azurerm_resource_group.example.location
+
+  # Spreading the NAT gateway across multiple zones increases its resilience.
+  availability_zones = ["1", "2"]
+
+  idle_timeout_in_minutes = 10
+
+  tags = {
+    "Environment" = "Example"
+    "ManagedBy"   = "Terraform"
+  }
+}
