@@ -1,6 +1,3 @@
-# terraform-azure-nat-gateway### **README for `terraform-azure-nat-gateway`**
-
-````markdown
 # Terraform Azure NAT Gateway Module
 
 This module provisions an Azure NAT Gateway and its required public IP resources. It simplifies outbound-only internet connectivity for subnets within a Virtual Network (VNet). Once associated with a subnet, all outbound traffic will use the static public IP address of this NAT Gateway.
