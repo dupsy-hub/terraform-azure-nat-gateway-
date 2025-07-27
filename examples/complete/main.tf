@@ -13,6 +13,7 @@ module "nat_gateway" {
   name                = "my-zonal-nat-gateway"
   resource_group_name = azurerm_resource_group.example.name
   location            = azurerm_resource_group.example.location
+  nat_gateway_count   = 2
 
   # Spreading the NAT gateway across multiple zones increases its resilience.
   availability_zones = ["1", "2"]

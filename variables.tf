@@ -34,3 +34,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "nat_gateway_count" {
+  description = "Number of NAT gateways to create."
+  type        = number
+  default     = 1
+}
