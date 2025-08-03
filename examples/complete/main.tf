@@ -16,7 +16,7 @@ module "nat_gateway" {
   nat_gateway_count   = 2
 
   # Spreading the NAT gateway across multiple zones increases its resilience.
-  availability_zones = ["1", "2"]
+  availability_zones = ["1", "2", "3"]
 
   idle_timeout_in_minutes = 10
 
